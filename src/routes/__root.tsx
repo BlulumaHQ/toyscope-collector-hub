@@ -86,6 +86,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "description", content: "Scan any toy to get its original Japanese name, value in every condition and history. Show off your collection and buy from collectors." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "msvalidate.01", content: "07B747EC205938E36061CF062B0EBF26" },
     ],
     links: [
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
@@ -107,6 +108,13 @@ function RootShell({ children }: { children: ReactNode }) {
     <html lang="en">
       <head>
         <HeadContent />
+        {/* Google tag (gtag.js) — GA4 ToyScope */}
+        <script async src="https://www.googletagmanager.com/gtag/js?id=G-G96CSB59X3" />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-G96CSB59X3');`,
+          }}
+        />
       </head>
       <body>
         {children}
