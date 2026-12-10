@@ -9,7 +9,7 @@ import { useEffect, useState } from "react";
 import { fill, foundingDaysLeft } from "@/lib/spots";
 
 const TITLE = "ToyScope — Scan any toy. Know what it's worth.";
-const DESC = "Scan any toy to get its original Japanese name, value in every condition and history. Show off your collection and buy from collectors.";
+const DESC = "Toy scanner app: scan any toy to get its original Japanese name, value in every condition and history. Show off your collection and buy from collectors.";
 const OG = "https://toyscope.app/brand/og-image.jpg";
 
 export const Route = createFileRoute("/")({
@@ -26,6 +26,33 @@ export const Route = createFileRoute("/")({
       { name: "twitter:image", content: OG },
     ],
     links: [{ rel: "canonical", href: SITE_URL }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "SoftwareApplication",
+              name: "ToyScope",
+              url: "https://toyscope.app",
+              description: DESC,
+              applicationCategory: "LifestyleApplication",
+              operatingSystem: "iOS, Android, Web (installable web app)",
+              image: OG,
+              publisher: { "@id": "https://toyscope.app/#organization" },
+            },
+            {
+              "@type": "Organization",
+              "@id": "https://toyscope.app/#organization",
+              name: "ToyScope",
+              url: "https://toyscope.app",
+              logo: "https://toyscope.app/icon-512.png",
+            },
+          ],
+        }),
+      },
+    ],
   }),
   component: Index,
 });
@@ -86,7 +113,7 @@ function Index() {
           </div>
           <div style={{ position: "relative", display: "flex", justifyContent: "center" }}>
             <div style={{ position: "absolute", inset: "40px -40px -40px 20px", borderRadius: 32, overflow: "hidden", opacity: 0.35 }}>
-              <img src={"/images/shelves/c19.jpg"} alt="" style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
+              <img src={"/images/shelves/c19.jpg"} alt="Vintage Japanese toy collection on a shelf" style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
             </div>
             <PhoneMockup width={330} eager src={"/images/app/result.jpg"} alt="ToyScope scan result for a 1978 Popynica Condor Attacker, with its Japanese name" />
             <div style={{ ...card, left: -10, bottom: 60, padding: "14px 16px", width: 210 }}>

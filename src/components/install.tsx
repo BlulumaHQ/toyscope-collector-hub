@@ -21,7 +21,7 @@ function HomeScreen({ label }: { label: string }) {
       <div className="home">
         <div className="home-grid">
           {TILES.slice(0, 6).map((c, i) => <div key={i} className="home-app"><i style={{ background: c }} /><span /></div>)}
-          <div className="home-app hl"><img src="/brand/toyscope-app-icon.png" alt="" /><b>{label}</b></div>
+          <div className="home-app hl"><img src="/brand/toyscope-app-icon.png" alt="ToyScope app icon" /><b>{label}</b></div>
           {TILES.slice(6).map((c, i) => <div key={i} className="home-app"><i style={{ background: c }} /><span /></div>)}
         </div>
         <div className="home-dock">{["#34C759", "#5AC8FA", "#FF9F0A", "#8E8E93"].map((c) => <i key={c} style={{ background: c }} />)}</div>
