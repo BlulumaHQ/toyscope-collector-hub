@@ -174,3 +174,15 @@ html[lang="ja"] body{font-family:Inter,"Noto Sans JP","Hiragino Sans",system-ui,
 .betafree .ck{flex:none;width:22px;height:22px;border-radius:50%;background:#22C55E;color:#0B1220;display:grid;place-items:center;font-size:13px;font-weight:900;margin-top:1px}
 
 .cmpok{color:#16a34a;font-weight:800}
+
+/* UI health check 2026-12-12: balanced headings (no one-word / one-character last lines, esp. CJK) */
+h1,h2,h3,.h1,.h2,.tier .big{text-wrap:balance}
+/* UI health check 2026-12-12: keep the main hero button on the first screen of short laptop windows */
+@media (min-width:901px) and (max-height:800px){
+#top{padding:28px 0 64px!important}
+#top .hero-grid>div:first-child{gap:14px!important}
+#top .h1{font-size:50px;line-height:1.04}
+#top .hero-grid p{font-size:17px!important;line-height:1.5!important}
+}
+/* 14px minimum for readable text (beta bar, footer) */
+.betabar{font-size:14px!important}

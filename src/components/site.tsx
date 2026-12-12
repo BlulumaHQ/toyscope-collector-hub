@@ -55,7 +55,7 @@ export function Footer() {
       <div className="wrap" style={{ display: "flex", justifyContent: "space-between", gap: 24, flexWrap: "wrap", alignItems: "center" }}>
         <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
           <img src="/brand/toyscope-logo-white.svg" alt="ToyScope" width={128} height={32} style={{ height: 32, width: "auto", display: "block", marginBottom: 6, alignSelf: "flex-start" }} />
-          <div style={{ fontSize: 13 }}>{t.footer.disclaimer} © {new Date().getFullYear()} ToyScope. {t.footer.websiteBy} <a href="https://bluluma.com" style={{ color: "#C9CEDA" }}>Bluluma Design</a></div>
+          <div style={{ fontSize: 14 }}>{t.footer.disclaimer} © {new Date().getFullYear()} ToyScope. {t.footer.websiteBy} <a href="https://bluluma.com" style={{ color: "#C9CEDA" }}>Bluluma Design</a></div>
         </div>
         <div style={{ display: "flex", gap: 24, flexWrap: "wrap", fontSize: 14 }}>
           <Link to="/privacy" className="flink">{t.footer.privacy}</Link>

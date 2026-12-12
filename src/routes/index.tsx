@@ -99,7 +99,7 @@ function Index() {
                 <span style={{ width: 8, height: 8, borderRadius: "50%", background: "var(--gold)" }} />{t.hero.spots}
             </div>
             </div>
-            <h1 className="h1">{t.hero.h1a}<br />{t.hero.h1b}</h1>
+            <h1 className="h1"><span style={{ display: "block" }}>{t.hero.h1a}</span><span style={{ display: "block" }}>{t.hero.h1b}</span></h1>
             <p style={{ margin: 0, fontSize: 19, lineHeight: 1.55, color: "#B7BDCB", maxWidth: 540 }}>{t.hero.lead}</p>
             <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
               <a href={appUrl} className="btn" style={{ background: "var(--blue)", color: "#fff", fontSize: 17, padding: "16px 26px", borderRadius: 14, minHeight: 52 }}>{x.heroCta}</a>
@@ -113,9 +113,9 @@ function Index() {
           </div>
           <div style={{ position: "relative", display: "flex", justifyContent: "center" }}>
             <div style={{ position: "absolute", inset: "40px -40px -40px 20px", borderRadius: 32, overflow: "hidden", opacity: 0.35 }}>
-              <img src={"/images/shelves/c19.jpg"} alt="Vintage Japanese toy collection on a shelf" style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
+              <img src={"/images/shelves/c19.webp"} alt="Vintage Japanese toy collection on a shelf" style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
             </div>
-            <PhoneMockup width={330} eager src={"/images/app/result.jpg"} alt="ToyScope scan result for a 1978 Popynica Condor Attacker, with its Japanese name" />
+            <PhoneMockup width={330} eager src={"/images/app/result.webp"} alt="ToyScope scan result for a 1978 Popynica Condor Attacker, with its Japanese name" />
             <div style={{ ...card, left: -10, bottom: 60, padding: "14px 16px", width: 210 }}>
               <div style={{ fontSize: 12, color: "var(--muted)", fontWeight: 600 }}>{t.hero.mint}</div>
               <div style={{ fontFamily: "var(--font-display)", fontSize: 26, fontWeight: 700 }}>$500–700</div>
@@ -140,12 +140,12 @@ function Index() {
           </div>
           <div className="three">
             <div className="step">
-              <img loading="lazy" src={"/images/toys/t08.jpg"} alt="Boxed 1978 Popynica toy photographed for scanning" style={{ width: "100%", height: 240, objectFit: "cover", display: "block" }} />
+              <img loading="lazy" src={"/images/toys/t08.webp"} alt="Boxed 1978 Popynica toy photographed for scanning" style={{ width: "100%", height: 240, objectFit: "cover", display: "block" }} />
               <div className="step-body"><div className="n">01</div><h3>{t.how.s1t}</h3><p>{t.how.s1p}</p></div>
             </div>
             <div className="step">
               <div style={{ height: 240, background: "#EEF1F7", display: "flex", alignItems: "flex-end", justifyContent: "center", overflow: "hidden" }}>
-                <img loading="lazy" src={"/images/app/value.jpg"} alt="ToyScope result screen showing the toy's details" style={{ width: 230, borderRadius: "22px 22px 0 0", display: "block", boxShadow: "0 10px 30px rgba(18,20,26,.15)" }} />
+                <img loading="lazy" src={"/images/app/value.webp"} alt="ToyScope result screen showing the toy's details" style={{ width: 230, borderRadius: "22px 22px 0 0", display: "block", boxShadow: "0 10px 30px rgba(18,20,26,.15)" }} />
               </div>
               <div className="step-body"><div className="n">02</div><h3>{t.how.s2t}</h3><p>{t.how.s2p}</p></div>
             </div>
@@ -193,7 +193,7 @@ function Index() {
             </div>
           </div>
           <div style={{ display: "flex", justifyContent: "center" }}>
-            <PhoneMockup width={320} src={"/images/app/value.jpg"} alt="ToyScope value screen with condition, confidence and missing accessories" />
+            <PhoneMockup width={320} src={"/images/app/value.webp"} alt="ToyScope value screen with condition, confidence and missing accessories" />
           </div>
         </div>
       </div>
@@ -210,14 +210,14 @@ function Index() {
             <a href={appUrl} style={{ color: "var(--blue)", fontWeight: 600, textDecoration: "none", fontSize: 16, minHeight: 44, display: "inline-flex", alignItems: "center" }}>{t.showcase.browse}</a>
           </div>
           <div className="gallery">
-            <div className="g-tall"><img loading="lazy" src={"/images/shelves/c19.jpg"} alt="A shelf of Gatchaman toys" /><span className="pill" style={{ left: 12, bottom: 12, background: "rgba(0,0,0,.6)", fontWeight: 600, padding: "5px 10px" }}>@sonykun · {t.showcase.notForSale}</span></div>
-            <div className="g-wide"><img loading="lazy" src={"/images/shelves/c04.jpg"} alt="Metal Hero bikes and a Space Sheriff base" /></div>
-            <div><img loading="lazy" src={"/images/shelves/c07.jpg"} alt="Capsule Chogokin and Sentai figures" /></div>
-            <div><img loading="lazy" src={"/images/shelves/c01.jpg"} alt="VF-1S and Jetfire side by side" /></div>
-            <div><img loading="lazy" src={"/images/shelves/c11.jpg"} alt="Bioman base, Battle Fever and Goranger" /><span className="pill" style={{ left: 12, bottom: 12, background: "var(--gold-d)", padding: "5px 10px" }}>{t.showcase.offers}</span></div>
-            <div className="g-wide"><img loading="lazy" src={"/images/shelves/c17.jpg"} alt="Voltron and the Power Rangers Command Center" /></div>
-            <div><img loading="lazy" src={"/images/shelves/c10.jpg"} alt="Mazinger Z and Great Mazinger" /></div>
-            <div><img loading="lazy" src={"/images/shelves/c20.jpg"} alt="Popynica boxes and the Skytank" /></div>
+            <div className="g-tall"><img loading="lazy" src={"/images/shelves/c19.webp"} alt="A shelf of Gatchaman toys" /><span className="pill" style={{ left: 12, bottom: 12, background: "rgba(0,0,0,.6)", fontWeight: 600, padding: "5px 10px" }}>@sonykun · {t.showcase.notForSale}</span></div>
+            <div className="g-wide"><img loading="lazy" src={"/images/shelves/c04.webp"} alt="Metal Hero bikes and a Space Sheriff base" /></div>
+            <div><img loading="lazy" src={"/images/shelves/c07.webp"} alt="Capsule Chogokin and Sentai figures" /></div>
+            <div><img loading="lazy" src={"/images/shelves/c01.webp"} alt="VF-1S and Jetfire side by side" /></div>
+            <div><img loading="lazy" src={"/images/shelves/c11.webp"} alt="Bioman base, Battle Fever and Goranger" /><span className="pill" style={{ left: 12, bottom: 12, background: "var(--gold-d)", padding: "5px 10px" }}>{t.showcase.offers}</span></div>
+            <div className="g-wide"><img loading="lazy" src={"/images/shelves/c17.webp"} alt="Voltron and the Power Rangers Command Center" /></div>
+            <div><img loading="lazy" src={"/images/shelves/c10.webp"} alt="Mazinger Z and Great Mazinger" /></div>
+            <div><img loading="lazy" src={"/images/shelves/c20.webp"} alt="Popynica boxes and the Skytank" /></div>
           </div>
         </div>
       </div>
@@ -233,7 +233,7 @@ function Index() {
           <div className="listings">
             {listings.map(([img, alt, name, price, who]) => (
               <div className="listing" key={img}>
-                <div style={{ position: "relative" }}><img loading="lazy" src={`/images/toys/${img}.jpg`} alt={alt} /><span className="pill" style={{ left: 12, top: 12, background: "#16A34A" }}>{t.market.forSale}</span></div>
+                <div style={{ position: "relative" }}><img loading="lazy" src={`/images/toys/${img}.webp`} alt={alt} /><span className="pill" style={{ left: 12, top: 12, background: "#16A34A" }}>{t.market.forSale}</span></div>
                 <div style={{ padding: "16px 18px", ...col, gap: 4 }}>
                   <div style={{ fontWeight: 600 }}>{name}</div>
                   <div style={{ fontFamily: "var(--font-display)", fontSize: 22, fontWeight: 700 }}>{price}</div>

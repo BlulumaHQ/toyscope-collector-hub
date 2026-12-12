@@ -63,7 +63,7 @@ export function ShotCarousel({ shots, swipeLabel }: { shots: Shot[]; swipeLabel:
         {list.map((s, k) => (
           <div className="shot" key={k} aria-hidden={mobile && (k < n || k >= 2 * n) ? true : undefined}>
             <div style={{ display: "flex", flexDirection: "column", gap: 6 }}><h3>{s.title}</h3><p>{s.text}</p></div>
-            <PhoneMockup small width={250} src={`/images/app/${s.img}.jpg`} alt={s.alt} />
+            <PhoneMockup small width={250} src={`/images/app/${s.img}.webp`} alt={s.alt} />
           </div>
         ))}
       </div>
