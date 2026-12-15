@@ -82,8 +82,8 @@ function useCanvas(
     };
     resize();
     window.addEventListener("resize", resize);
-    cv.parentElement?.addEventListener("pointermove", move);
-    cv.parentElement?.addEventListener("pointerleave", leave);
+    cv.closest<HTMLElement>("section")?.addEventListener("pointermove", move);
+    cv.closest<HTMLElement>("section")?.addEventListener("pointerleave", leave);
     const still = reduceMotion();
     const draw = () => {
       t += still ? 0 : 0.006;
@@ -145,8 +145,8 @@ function useCanvas(
     return () => {
       cancelAnimationFrame(raf);
       window.removeEventListener("resize", resize);
-      cv.parentElement?.removeEventListener("pointermove", move);
-      cv.parentElement?.removeEventListener("pointerleave", leave);
+      cv.closest<HTMLElement>("section")?.removeEventListener("pointermove", move);
+      cv.closest<HTMLElement>("section")?.removeEventListener("pointerleave", leave);
     };
   }, [ref, mode, color, active]);
 }
