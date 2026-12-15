@@ -82,8 +82,8 @@ const listings: [string, string, string, string, string][] = [
 const cmpOrder = [0, 1, 2, 4, 3, 5];
 const cmpFree = [true, true, true, false, true, false];
 
-// Hero工廠 H10 Editorial Cover. The beta bar + nav are ~124px, so the next section still peeks on laptops.
-const HERO_H = "h-[max(460px,min(560px,calc(100svh-244px)))] md:h-[min(70svh,640px)] lg:h-[max(500px,min(80svh,750px,calc(100svh-214px)))]";
+// Hero工廠 H10 Editorial Cover. Beta bar + nav above the hero: 165px on phones, 121px from lg (measured), so the next section still peeks.
+const HERO_H = "h-[max(440px,min(560px,calc(100svh-285px)))] md:h-[min(70svh,640px)] lg:h-[max(460px,min(80svh,750px,calc(100svh-185px)))]";
 const heroBlue = { background: "var(--blue)", color: "#fff", fontSize: 17, padding: "16px 26px", borderRadius: 14, minHeight: 52 } as const;
 const heroGhost = { background: "rgba(255,255,255,.08)", color: "#fff", fontSize: 17, padding: "16px 24px", borderRadius: 14, border: "1px solid rgba(255,255,255,.22)", minHeight: 52 } as const;
 
