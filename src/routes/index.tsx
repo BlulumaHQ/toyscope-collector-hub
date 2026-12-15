@@ -5,7 +5,10 @@ import { useI18n } from "@/lib/i18n";
 import { INSTALL } from "@/lib/i18n-install";
 import { InstallSection } from "@/components/install";
 import { ShotCarousel } from "@/components/shots";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import type { ReactNode } from "react";
+import { HeroStage } from "@/components/hero-stage";
+import type { HeroSlide } from "@/components/hero-stage";
 import { fill, foundingDaysLeft } from "@/lib/spots";
 
 const TITLE = "ToyScope — Scan any toy. Know what it's worth.";
@@ -79,6 +82,96 @@ const listings: [string, string, string, string, string][] = [
 const cmpOrder = [0, 1, 2, 4, 3, 5];
 const cmpFree = [true, true, true, false, true, false];
 
+// Hero工廠 H10 Editorial Cover. The beta bar + nav are ~124px, so the next section still peeks on laptops.
+const HERO_H = "h-[max(460px,min(560px,calc(100svh-244px)))] md:h-[min(70svh,640px)] lg:h-[max(500px,min(80svh,750px,calc(100svh-214px)))]";
+const heroBlue = { background: "var(--blue)", color: "#fff", fontSize: 17, padding: "16px 26px", borderRadius: 14, minHeight: 52 } as const;
+const heroGhost = { background: "rgba(255,255,255,.08)", color: "#fff", fontSize: 17, padding: "16px 24px", borderRadius: 14, border: "1px solid rgba(255,255,255,.22)", minHeight: 52 } as const;
+
+function IssueLine({ no, label }: { no: string; label: string }): ReactNode {
+  return (
+    <div data-hero-in className="ts-issue"><span>Nº {no}</span><i /><span>{label}</span><i /><span>toyscope.app</span></div>
+  );
+}
+
+function PageCopy({ no, eyebrow, title, body, cta, href, ghost }: { no: string; eyebrow: string; title: string; body: string; cta: string; href: string; ghost?: { label: string; href: string } }): ReactNode {
+  return (
+    <div className="wrap ts-page">
+      <div className="ts-pno" aria-hidden="true">{no}</div>
+      <IssueLine no={no} label={eyebrow} />
+      <h2 data-hero-title className="ts-h">{title}</h2>
+      <p data-hero-in className="ts-lead">{body}</p>
+      <div data-hero-in style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
+        <a href={href} className="btn" style={heroBlue}>{cta}</a>
+        {ghost !== undefined && <a href={ghost.href} className="btn ts-ghost" style={heroGhost}>{ghost.label}</a>}
+      </div>
+    </div>
+  );
+}
+
+function HeroSlider(): ReactNode {
+  const { t, appUrl, lang } = useI18n();
+  const x = INSTALL[lang];
+  const slides = useMemo((): Array<HeroSlide> => [
+    {
+      kind: "designed", canvas: "none", reveal: "fade", textFx: "chars",
+      content: (
+        <div className="wrap ts-cover">
+          <IssueLine no="01" label={x.heroPill} />
+          <div className="ts-mast" aria-hidden="true">TOY<span>SCOPE</span></div>
+          <div className="ts-cover-grid">
+            <div className="ts-cover-copy">
+              <h1 data-hero-title className="ts-h1"><span className="a">{t.hero.h1a}</span> <span className="b">{t.hero.h1b}</span></h1>
+              <p data-hero-in className="ts-lead ts-hide-sm">{t.hero.lead}</p>
+              <div data-hero-in style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
+                <a href={appUrl} className="btn" style={heroBlue}>{x.heroCta}</a>
+                <a href="#install" className="btn ts-ghost" style={heroGhost}>{x.heroHow}</a>
+              </div>
+            </div>
+            <figure data-hero-in className="ts-cover-photo">
+              <img src="/images/shelves/c19.webp" alt="Vintage Japanese toy collection on a shelf" width={619} height={1100} />
+              <figcaption className="ts-tag" style={{ top: 22, left: -34 }}><small>{t.hero.origName}</small><b style={{ fontFamily: "var(--font-jp)" }}>ポピニカ コンドルアタッカー</b></figcaption>
+              <figcaption className="ts-tag" style={{ bottom: 26, right: -30 }}><small>{t.hero.mint}</small><b>$500–700</b></figcaption>
+            </figure>
+          </div>
+        </div>
+      ),
+    },
+    {
+      kind: "photo", src: "/images/shelves/c01.webp", alt: "Collector shelf of Macross and Gundam robots", reveal: "shutters", textFx: "lines",
+      content: <PageCopy no="02" eyebrow={t.showcase.eyebrow} title={t.showcase.h2} body={t.showcase.p} cta={t.showcase.browse.replace(/\s*→$/u, "")} href={appUrl} ghost={{ label: x.heroHow, href: "#install" }} />,
+    },
+    {
+      kind: "photo", src: "/images/toys/t78.webp", alt: "Vintage Barbie number 3 doll with her box", reveal: "circle", textFx: "blur",
+      content: (
+        <div className="relative h-full">
+          <PageCopy no="03" eyebrow={t.market.eyebrow} title={t.market.h2} body={t.market.p} cta={x.heroCta} href={appUrl} />
+          <div data-hero-in className="ts-tag ts-listing"><small>{t.market.forSale} · @barbie_vault · Montréal</small><b>Vintage Barbie #3 Doll</b><span>$1,760</span></div>
+        </div>
+      ),
+    },
+    {
+      kind: "designed", canvas: "none", reveal: "diagonal", textFx: "words",
+      content: (
+        <div className="relative h-full">
+          <PageCopy no="04" eyebrow={t.built.eyebrow} title={t.built.h2} body={`${t.built.f1p}${/^(zh|ja)/u.test(lang) ? "" : " "}${t.built.f2p}`} cta={x.heroCta} href={appUrl} />
+          <div data-hero-in className="ts-sheet" aria-hidden="true">
+            {["c07", "c10", "c17", "c20"].map((c) => <img key={c} src={`/images/shelves/${c}.webp`} alt="" width={619} height={1100} loading="lazy" />)}
+          </div>
+        </div>
+      ),
+    },
+  ], [t, x, appUrl, lang]);
+  return (
+    <HeroStage
+      slides={slides}
+      className={`ts-hero ${HERO_H}`}
+      overlay="var(--ts-hero-overlay)"
+      designedBg="radial-gradient(90% 110% at 85% 30%, #1b2442 0%, #0D1017 60%)"
+      accent="#8EA2DD"
+    />
+  );
+}
+
 function Index() {
   const { t, appUrl, lang } = useI18n();
   const x = INSTALL[lang];
@@ -89,45 +182,8 @@ function Index() {
   return (
     <div style={{ width: "100%" }}>
       <Nav />
-      {/* HERO */}
-      <div id="top" style={{ background: "var(--dark)", color: "#fff", padding: "56px 0 96px", overflow: "hidden" }}>
-        <div className="wrap hero-grid">
-          <div style={{ ...col, gap: 24 }}>
-            <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-              <a href="#install" className="betapill"><span className="dot" />{x.heroPill}</a>
-              <div style={{ display: "inline-flex", alignItems: "center", gap: 10, background: "rgba(245,158,11,.14)", color: "var(--gold)", border: "1px solid rgba(245,158,11,.35)", padding: "8px 14px", borderRadius: 999, fontSize: 14, fontWeight: 600 }}>
-                <span style={{ width: 8, height: 8, borderRadius: "50%", background: "var(--gold)" }} />{t.hero.spots}
-            </div>
-            </div>
-            <h1 className="h1"><span style={{ display: "block" }}>{t.hero.h1a}</span><span style={{ display: "block" }}>{t.hero.h1b}</span></h1>
-            <p style={{ margin: 0, fontSize: 19, lineHeight: 1.55, color: "#B7BDCB", maxWidth: 540 }}>{t.hero.lead}</p>
-            <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
-              <a href={appUrl} className="btn" style={{ background: "var(--blue)", color: "#fff", fontSize: 17, padding: "16px 26px", borderRadius: 14, minHeight: 52 }}>{x.heroCta}</a>
-              <a href="#install" className="btn" style={{ background: "rgba(255,255,255,.08)", color: "#fff", fontSize: 17, padding: "16px 24px", borderRadius: 14, border: "1px solid rgba(255,255,255,.18)", minHeight: 52 }}>{x.heroHow}</a>
-            </div>
-            <div className="betafree"><span className="ck" aria-hidden="true">✓</span><span>{x.betaFree}</span></div>
-            <div style={{ ...col, gap: 12, marginTop: 4 }}>
-              <StoreBadges icon={56} />
-              <div style={{ color: "#8D94A5", fontSize: 14 }}>{x.heroNote}</div>
-            </div>
-          </div>
-          <div style={{ position: "relative", display: "flex", justifyContent: "center" }}>
-            <div style={{ position: "absolute", inset: "40px -40px -40px 20px", borderRadius: 32, overflow: "hidden", opacity: 0.35 }}>
-              <img src={"/images/shelves/c19.webp"} alt="Vintage Japanese toy collection on a shelf" style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
-            </div>
-            <PhoneMockup width={330} eager src={"/images/app/result.webp"} alt="ToyScope scan result for a 1978 Popynica Condor Attacker, with its Japanese name" />
-            <div style={{ ...card, left: -10, bottom: 60, padding: "14px 16px", width: 210 }}>
-              <div style={{ fontSize: 12, color: "var(--muted)", fontWeight: 600 }}>{t.hero.mint}</div>
-              <div style={{ fontFamily: "var(--font-display)", fontSize: 26, fontWeight: 700 }}>$500–700</div>
-              <div style={{ fontSize: 12, color: "var(--muted)" }}>{t.hero.looseComplete}: $180–250</div>
-            </div>
-            <div style={{ ...card, right: -6, top: 70, padding: "12px 14px" }}>
-              <div style={{ fontSize: 12, color: "var(--muted)", fontWeight: 600 }}>{t.hero.origName}</div>
-              <div style={{ fontFamily: "var(--font-jp)", fontSize: 15, fontWeight: 700 }}>ポピニカ コンドルアタッカー</div>
-            </div>
-          </div>
-        </div>
-      </div>
+      {/* HERO — Hero工廠 H10 Editorial Cover */}
+      <HeroSlider key={lang} />
 
       <InstallSection />
 
