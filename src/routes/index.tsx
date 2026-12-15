@@ -137,7 +137,7 @@ function HeroSlider(): ReactNode {
       ),
     },
     {
-      kind: "photo", src: "/images/shelves/c01.webp", alt: "Collector shelf of Macross and Gundam robots", reveal: "shutters", textFx: "lines",
+      kind: "photo", src: "/images/shelves/collector-display-room-vintage-robots.webp", alt: "Collector display room with vintage Japanese robot toys on lit glass shelves", reveal: "shutters", textFx: "lines",
       content: <PageCopy no="02" eyebrow={t.showcase.eyebrow} title={t.showcase.h2} body={t.showcase.p} cta={t.showcase.browse.replace(/\s*→$/u, "")} href={appUrl} ghost={{ label: x.heroHow, href: "#install" }} />,
     },
     {
