@@ -19,7 +19,7 @@ const en = {
     spots: "Founding offer: join by Dec 15",
     h1a: "Scan any toy.",
     h1b: "Know what it is, what it’s worth, and where it came from.",
-    lead: "Point your camera at a vintage robot, a carded figure or a boxed Chogokin. ToyScope gives you its original Japanese name, a value for every condition, its history, and a collector community to show it off or sell it.",
+    lead: "ToyScope is a toy scanner app: point your camera at any toy and it tells you what it is, its original Japanese name, its value in every condition and its history. Then show it off or sell it to other collectors.",
     cta: "Join free — claim your Founder spot",
     see: "See how it works",
     soon: "iPhone and Android apps are coming soon. Use ToyScope in your phone’s browser today.",
@@ -126,6 +126,9 @@ const en = {
       ["When will the iPhone and Android apps launch?", "We’re finishing them now. Until they launch, ToyScope works in your phone’s browser: open app.toyscope.app and add it to your home screen."],
       ["Is my Founder deal really for life?", "Yes. Founders #1–20 keep Pro free for as long as ToyScope runs. Everyone who joins before Dec 15 gets 6 months free, then always pays half the regular price. Either way, post 1 photo in your first 30 days to lock it in."],
       ["Who can join?", "Anyone 13 or older. Selling and messaging sellers are for members 18 and older."],
+      ["What app can tell me how much my toy is worth?", "ToyScope is a toy scanner app that estimates what a toy is worth. Take a photo and it identifies the toy and gives a value for every condition, from broken to mint in box."],
+      ["How do I identify an old toy from a photo?", "Scan it with ToyScope. Point your phone camera at the toy and ToyScope tells you what it is, its original Japanese name and its history."],
+      ["Is there a free app to scan toys and check their value?", "Yes. You can start scanning with ToyScope for free: open app.toyscope.app in your phone’s browser and add it to your home screen. No download needed."],
     ] as [string, string][],
   },
   app: {

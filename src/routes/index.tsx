@@ -1,7 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Nav, Footer, PhoneMockup, StoreBadges } from "@/components/site";
 import { SITE_URL } from "@/lib/site";
-import { useI18n } from "@/lib/i18n";
+import { useI18n, DICTS } from "@/lib/i18n";
+import type { Lang } from "@/lib/i18n";
 import { INSTALL } from "@/lib/i18n-install";
 import { InstallSection } from "@/components/install";
 import { ShotCarousel } from "@/components/shots";
@@ -12,7 +13,15 @@ import type { HeroSlide } from "@/components/hero-stage";
 import { fill, foundingDaysLeft } from "@/lib/spots";
 
 const TITLE = "ToyScope — Scan any toy. Know what it's worth.";
-const DESC = "Toy scanner app: scan any toy to get its original Japanese name, value in every condition and history. Show off your collection and buy from collectors.";
+const DESC = "ToyScope is a toy scanner app: scan any toy to see what it is, its original Japanese name and what it's worth in every condition. Free to start.";
+
+/** FAQ shown on the page for a language — the FAQPage schema uses the English list. */
+function faqList(lang: Lang): [string, string][] {
+  const x = INSTALL[lang];
+  const list: [string, string][] = DICTS[lang].faq.items.map((it, i) => (i === 3 ? [x.faqQ, x.faqA] : it));
+  list.push([x.bugQ, x.bugA]);
+  return list;
+}
 const OG = "https://toyscope.app/brand/og-image.jpg";
 
 export const Route = createFileRoute("/")({
@@ -44,6 +53,15 @@ export const Route = createFileRoute("/")({
               operatingSystem: "iOS, Android, Web (installable web app)",
               image: OG,
               publisher: { "@id": "https://toyscope.app/#organization" },
+            },
+            {
+              "@type": "FAQPage",
+              "@id": "https://toyscope.app/#faq",
+              mainEntity: faqList("en").map(([q, a]) => ({
+                "@type": "Question",
+                name: q,
+                acceptedAnswer: { "@type": "Answer", text: a },
+              })),
             },
             {
               "@type": "Organization",
@@ -155,7 +173,7 @@ function HeroSlider(): ReactNode {
         <div className="relative h-full">
           <PageCopy no="04" eyebrow={t.built.eyebrow} title={t.built.h2} body={`${t.built.f1p}${/^(zh|ja)/u.test(lang) ? "" : " "}${t.built.f2p}`} cta={x.heroCta} href={appUrl} />
           <div data-hero-in className="ts-sheet" aria-hidden="true">
-            {["c07", "c10", "c17", "c20"].map((c) => <img key={c} src={`/images/shelves/${c}.webp`} alt="" width={619} height={1100} loading="lazy" />)}
+            {([["c07", "Capsule Chogokin and Sentai figures on a collector's shelf"], ["c10", "Mazinger Z and Great Mazinger toys on a shelf"], ["c17", "Voltron and the Power Rangers Command Center on a shelf"], ["c20", "Popynica boxes and the Skytank on a shelf"]] as const).map(([c, alt]) => <img key={c} src={`/images/shelves/${c}.webp`} alt={alt} width={619} height={1100} loading="lazy" />)}
           </div>
         </div>
       ),
@@ -177,8 +195,7 @@ function Index() {
   const x = INSTALL[lang];
   const [daysLeft, setDaysLeft] = useState<number | null>(null);
   useEffect(() => { setDaysLeft(foundingDaysLeft()); }, []);
-  const faqs: [string, string][] = t.faq.items.map((it, i) => (i === 3 ? [x.faqQ, x.faqA] : it));
-  faqs.push([x.bugQ, x.bugA]);
+  const faqs = faqList(lang);
   return (
     <div style={{ width: "100%" }}>
       <Nav />
