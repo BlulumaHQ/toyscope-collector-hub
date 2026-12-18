@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as GiftGuideRouteImport } from './routes/gift-guide'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as RefundsRouteImport } from './routes/refunds'
 import { Route as SupportRouteImport } from './routes/support'
@@ -18,6 +19,11 @@ import { Route as TermsRouteImport } from './routes/terms'
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GiftGuideRoute = GiftGuideRouteImport.update({
+  id: '/gift-guide',
+  path: '/gift-guide',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PrivacyRoute = PrivacyRouteImport.update({
@@ -43,6 +49,7 @@ const TermsRoute = TermsRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/gift-guide': typeof GiftGuideRoute
   '/privacy': typeof PrivacyRoute
   '/refunds': typeof RefundsRoute
   '/support': typeof SupportRoute
@@ -50,6 +57,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/gift-guide': typeof GiftGuideRoute
   '/privacy': typeof PrivacyRoute
   '/refunds': typeof RefundsRoute
   '/support': typeof SupportRoute
@@ -58,6 +66,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/gift-guide': typeof GiftGuideRoute
   '/privacy': typeof PrivacyRoute
   '/refunds': typeof RefundsRoute
   '/support': typeof SupportRoute
@@ -65,14 +74,23 @@ export interface FileRoutesById {
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/privacy' | '/refunds' | '/support' | '/terms'
+  fullPaths:
+    '/' | '/gift-guide' | '/privacy' | '/refunds' | '/support' | '/terms'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/privacy' | '/refunds' | '/support' | '/terms'
-  id: '__root__' | '/' | '/privacy' | '/refunds' | '/support' | '/terms'
+  to: '/' | '/gift-guide' | '/privacy' | '/refunds' | '/support' | '/terms'
+  id:
+    | '__root__'
+    | '/'
+    | '/gift-guide'
+    | '/privacy'
+    | '/refunds'
+    | '/support'
+    | '/terms'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  GiftGuideRoute: typeof GiftGuideRoute
   PrivacyRoute: typeof PrivacyRoute
   RefundsRoute: typeof RefundsRoute
   SupportRoute: typeof SupportRoute
@@ -86,6 +104,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/gift-guide': {
+      id: '/gift-guide'
+      path: '/gift-guide'
+      fullPath: '/gift-guide'
+      preLoaderRoute: typeof GiftGuideRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/privacy': {
@@ -121,6 +146,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  GiftGuideRoute: GiftGuideRoute,
   PrivacyRoute: PrivacyRoute,
   RefundsRoute: RefundsRoute,
   SupportRoute: SupportRoute,
